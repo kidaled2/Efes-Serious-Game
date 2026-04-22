@@ -463,7 +463,7 @@ MonoBehaviour:
   followSharpness: 25
   disableCollidersWhileHeld: 1
   holdLocalOffset: {x: 0.45, y: -0.1, z: 0}
-  heldScaleMultiplier: 0.65
+  heldScaleMultiplier: 0.45
   heldRotationStepDegrees: 180
   heldRotationSpeed: 720
   lockRigidbodyOnSnap: 1
@@ -640,7 +640,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.092295565, y: 0.70105624, z: -0.09229597, w: 0.7010586}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1108,7 +1108,7 @@ MonoBehaviour:
   followSharpness: 25
   disableCollidersWhileHeld: 1
   holdLocalOffset: {x: 0.45, y: -0.1, z: 0}
-  heldScaleMultiplier: 0.65
+  heldScaleMultiplier: 0.45
   heldRotationStepDegrees: 180
   heldRotationSpeed: 720
   lockRigidbodyOnSnap: 1
@@ -1376,7 +1376,7 @@ MonoBehaviour:
   followSharpness: 25
   disableCollidersWhileHeld: 1
   holdLocalOffset: {x: 0.45, y: -0.1, z: 0}
-  heldScaleMultiplier: 0.65
+  heldScaleMultiplier: 0.45
   heldRotationStepDegrees: 180
   heldRotationSpeed: 720
   lockRigidbodyOnSnap: 1
@@ -1558,7 +1558,7 @@ MonoBehaviour:
   followSharpness: 25
   disableCollidersWhileHeld: 1
   holdLocalOffset: {x: 0.45, y: -0.1, z: 0}
-  heldScaleMultiplier: 0.65
+  heldScaleMultiplier: 0.45
   heldRotationStepDegrees: 180
   heldRotationSpeed: 720
   lockRigidbodyOnSnap: 1
