@@ -1714,6 +1714,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   linkedPuzzleManager: {fileID: 4797099664175995591}
   CorrectPuzzlePiece: {fileID: 6726343347152394648}
+  questManager: {fileID: 0}
+  emissionBlink: {fileID: 0}
 --- !u!1 &3806611576789766107
 GameObject:
   m_ObjectHideFlags: 0
@@ -2416,7 +2418,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   numberOfTasksToComplete: 4
   currentlyCompletedTasks: 0
-  onPuzzleCompletion: {fileID: 0}
+  gate: {fileID: 0}
+  gateOpen: PuzzleGatesOpen
+  audioSource: {fileID: 0}
+  gateOpenSound: {fileID: 0}
+  questManager: {fileID: 0}
   statueCountText: {fileID: 0}
 --- !u!1 &5242825782848724352
 GameObject:
@@ -2730,6 +2736,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   linkedPuzzleManager: {fileID: 4797099664175995591}
   CorrectPuzzlePiece: {fileID: 3653900583383252870}
+  questManager: {fileID: 0}
+  emissionBlink: {fileID: 0}
 --- !u!1 &5609904660424758145
 GameObject:
   m_ObjectHideFlags: 0
@@ -3163,6 +3171,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   linkedPuzzleManager: {fileID: 4797099664175995591}
   CorrectPuzzlePiece: {fileID: 5650159235924847944}
+  questManager: {fileID: 0}
+  emissionBlink: {fileID: 0}
 --- !u!1 &6112414291786281363
 GameObject:
   m_ObjectHideFlags: 0
@@ -3292,6 +3302,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   linkedPuzzleManager: {fileID: 4797099664175995591}
   CorrectPuzzlePiece: {fileID: 4119407213241860388}
+  questManager: {fileID: 0}
+  emissionBlink: {fileID: 0}
 --- !u!1 &6263732492279727450
 GameObject:
   m_ObjectHideFlags: 0
