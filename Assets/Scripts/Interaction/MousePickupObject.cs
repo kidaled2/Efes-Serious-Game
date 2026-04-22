@@ -35,6 +35,7 @@ public class MousePickupObject : MonoBehaviour
     public bool CanBePickedUp => canBePickedUp && (!IsSnapped || canBePickedUpWhenSnapped);
     public bool IsHeld { get; private set; }
     public bool IsSnapped { get; private set; }
+    public bool IsAvailableInWorld => !IsHeld && !IsSnapped;
 
     private void Awake()
     {
