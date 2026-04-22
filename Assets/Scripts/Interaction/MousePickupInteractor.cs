@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class MousePickupInteractor : MonoBehaviour
@@ -10,6 +11,7 @@ public class MousePickupInteractor : MonoBehaviour
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactableLayers = ~0;
     [SerializeField] private KeyCode interactKey = KeyCode.E;
+    [SerializeField] private KeyCode rotateHeldObjectKey = KeyCode.R;
     [SerializeField] private int dropMouseButton = 0;
 
     [Header("Crosshair")]
@@ -41,6 +43,11 @@ public class MousePickupInteractor : MonoBehaviour
             return;
         }
 
+        if (Input.GetKeyDown(rotateHeldObjectKey))
+        {
+            heldObject.RequestHeldYawStep();
+        }
+
         heldObject.TickHold(holdPoint, Time.deltaTime);
 
         if (Input.GetKeyDown(interactKey) || Input.GetMouseButtonDown(dropMouseButton))
@@ -58,19 +65,27 @@ public class MousePickupInteractor : MonoBehaviour
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactableLayers, QueryTriggerInteraction.Ignore))
+        RaycastHit[] hits = Physics.RaycastAll(ray, interactDistance, interactableLayers, QueryTriggerInteraction.Ignore);
+
+        if (hits.Length == 0)
         {
             return;
         }
 
-        MousePickupObject pickupObject = hit.collider.GetComponentInParent<MousePickupObject>();
+        Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
 
-        if (pickupObject == null || !pickupObject.BeginHold())
+        for (int i = 0; i < hits.Length; i++)
         {
+            MousePickupObject pickupObject = hits[i].collider.GetComponentInParent<MousePickupObject>();
+
+            if (pickupObject == null || !pickupObject.BeginHold())
+            {
+                continue;
+            }
+
+            heldObject = pickupObject;
             return;
         }
-
-        heldObject = pickupObject;
     }
 
     private void DropOrSnapHeldObject()
