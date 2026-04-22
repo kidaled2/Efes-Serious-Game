@@ -1,3 +1,4 @@
+#if UNITY_XR_INTERACTION_TOOLKIT_SAMPLE_PROJECT_VALIDATION
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -74,3 +75,4 @@ namespace UnityEditor.XR.Interaction.Toolkit.Samples
         }
     }
 }
+#endif
