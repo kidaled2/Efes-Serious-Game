@@ -1,0 +1,309 @@
+using TMPro;
+using UnityEngine;
+
+[DisallowMultipleComponent]
+public class SnapZonePuzzleHint : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private MouseSnapZone snapZone;
+    [SerializeField] private Renderer pulseRenderer;
+    [SerializeField] private TextMeshPro hintText;
+    [SerializeField] private Renderer backgroundRenderer;
+    [SerializeField] private Transform playerCamera;
+
+    [Header("Hint")]
+    [SerializeField] private string hintMessage;
+    [SerializeField] private float hintRange = 4f;
+    [SerializeField] private Vector3 hintWorldOffset = new Vector3(1f, 1.4f, 0f);
+    [SerializeField] private float hintWorldScale = 0.1f;
+
+    [Header("Pulse")]
+    [SerializeField] private Color pulseColor = new Color(0.105f, 0.165f, 0.42f, 1f);
+    [SerializeField] private float pulseSpeed = 2f;
+    [SerializeField] private float minEmission = 0.15f;
+    [SerializeField] private float maxEmission = 2f;
+
+    private Renderer[] hintRenderers;
+    private Material runtimePulseMaterial;
+    private Color originalEmissionColor;
+    private Color originalBaseColor;
+    private bool originalEmissionKeyword;
+    private MaterialGlobalIlluminationFlags originalGlobalIlluminationFlags;
+
+    private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int ColorId = Shader.PropertyToID("_Color");
+    private const float BackgroundDepthOffset = 0.03f;
+
+    private void Awake()
+    {
+        if (snapZone == null)
+        {
+            snapZone = GetComponent<MouseSnapZone>();
+        }
+
+        if (playerCamera == null && Camera.main != null)
+        {
+            playerCamera = Camera.main.transform;
+        }
+
+        CachePulseMaterial();
+        CacheHintText();
+    }
+
+    private void LateUpdate()
+    {
+        if (playerCamera == null && Camera.main != null)
+        {
+            playerCamera = Camera.main.transform;
+        }
+
+        bool isEmpty = snapZone == null || !snapZone.IsOccupied;
+        UpdatePulse(isEmpty);
+        UpdateHint(isEmpty);
+    }
+
+    private void OnDisable()
+    {
+        RestorePulseMaterial();
+        SetHintVisible(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (runtimePulseMaterial != null)
+        {
+            Destroy(runtimePulseMaterial);
+        }
+    }
+
+    private void CachePulseMaterial()
+    {
+        if (pulseRenderer == null)
+        {
+            return;
+        }
+
+        runtimePulseMaterial = pulseRenderer.material;
+
+        if (runtimePulseMaterial == null)
+        {
+            return;
+        }
+
+        originalEmissionColor = runtimePulseMaterial.HasProperty(EmissionColorId)
+            ? runtimePulseMaterial.GetColor(EmissionColorId)
+            : Color.black;
+
+        if (runtimePulseMaterial.HasProperty(BaseColorId))
+        {
+            originalBaseColor = runtimePulseMaterial.GetColor(BaseColorId);
+        }
+        else if (runtimePulseMaterial.HasProperty(ColorId))
+        {
+            originalBaseColor = runtimePulseMaterial.GetColor(ColorId);
+        }
+        else
+        {
+            originalBaseColor = pulseColor;
+        }
+
+        originalEmissionKeyword = runtimePulseMaterial.IsKeywordEnabled("_EMISSION");
+        originalGlobalIlluminationFlags = runtimePulseMaterial.globalIlluminationFlags;
+    }
+
+    private void CacheHintText()
+    {
+        if (hintText == null)
+        {
+            return;
+        }
+
+        hintText.text = hintMessage;
+        hintText.gameObject.SetActive(true);
+        hintText.ForceMeshUpdate();
+        hintRenderers = hintText.GetComponentsInChildren<Renderer>(true);
+        SetHintVisible(false);
+    }
+
+    private void UpdatePulse(bool isEmpty)
+    {
+        if (pulseRenderer == null)
+        {
+            return;
+        }
+
+        pulseRenderer.enabled = isEmpty;
+
+        if (!isEmpty)
+        {
+            RestorePulseMaterial();
+            return;
+        }
+
+        if (runtimePulseMaterial == null)
+        {
+            CachePulseMaterial();
+        }
+
+        if (runtimePulseMaterial == null)
+        {
+            return;
+        }
+
+        float pulse = Mathf.Lerp(minEmission, maxEmission, (Mathf.Sin(Time.time * pulseSpeed) + 1f) * 0.5f);
+        Color baseColor = new Color(pulseColor.r, pulseColor.g, pulseColor.b, originalBaseColor.a);
+
+        if (runtimePulseMaterial.HasProperty(BaseColorId))
+        {
+            runtimePulseMaterial.SetColor(BaseColorId, baseColor);
+        }
+
+        if (runtimePulseMaterial.HasProperty(ColorId))
+        {
+            runtimePulseMaterial.SetColor(ColorId, baseColor);
+        }
+
+        if (runtimePulseMaterial.HasProperty(EmissionColorId))
+        {
+            runtimePulseMaterial.EnableKeyword("_EMISSION");
+            runtimePulseMaterial.SetColor(EmissionColorId, pulseColor * pulse);
+            runtimePulseMaterial.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        }
+    }
+
+    private void UpdateHint(bool isEmpty)
+    {
+        if (!isEmpty || hintText == null || playerCamera == null)
+        {
+            SetHintVisible(false);
+            return;
+        }
+
+        Vector3 snapPosition = snapZone != null ? snapZone.SnapPosition : transform.position;
+        bool shouldShow = Vector3.Distance(playerCamera.position, snapPosition) <= Mathf.Max(0f, hintRange);
+        SetHintVisible(shouldShow);
+
+        if (!shouldShow)
+        {
+            return;
+        }
+
+        Transform hintTransform = hintText.transform;
+        Vector3 hintPosition = snapPosition + hintWorldOffset;
+        hintTransform.position = hintPosition;
+        Vector3 lookDirection = hintPosition - playerCamera.position;
+
+        if (lookDirection.sqrMagnitude > 0.0001f)
+        {
+            hintTransform.rotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
+        }
+
+        SetWorldScale(hintTransform, Vector3.one * Mathf.Max(0.001f, hintWorldScale));
+        UpdateBackgroundTransform(hintPosition, hintTransform.rotation, lookDirection);
+    }
+
+    private void UpdateBackgroundTransform(Vector3 hintPosition, Quaternion hintRotation, Vector3 lookDirection)
+    {
+        if (backgroundRenderer == null)
+        {
+            return;
+        }
+
+        Vector3 behindTextOffset = lookDirection.sqrMagnitude > 0.0001f
+            ? lookDirection.normalized * BackgroundDepthOffset
+            : Vector3.zero;
+
+        Transform backgroundTransform = backgroundRenderer.transform;
+        backgroundTransform.position = hintPosition + behindTextOffset;
+        backgroundTransform.rotation = hintRotation;
+    }
+
+    private void RestorePulseMaterial()
+    {
+        if (runtimePulseMaterial == null)
+        {
+            return;
+        }
+
+        if (runtimePulseMaterial.HasProperty(BaseColorId))
+        {
+            runtimePulseMaterial.SetColor(BaseColorId, originalBaseColor);
+        }
+
+        if (runtimePulseMaterial.HasProperty(ColorId))
+        {
+            runtimePulseMaterial.SetColor(ColorId, originalBaseColor);
+        }
+
+        if (runtimePulseMaterial.HasProperty(EmissionColorId))
+        {
+            runtimePulseMaterial.SetColor(EmissionColorId, originalEmissionColor);
+            runtimePulseMaterial.globalIlluminationFlags = originalGlobalIlluminationFlags;
+
+            if (originalEmissionKeyword)
+            {
+                runtimePulseMaterial.EnableKeyword("_EMISSION");
+            }
+            else
+            {
+                runtimePulseMaterial.DisableKeyword("_EMISSION");
+            }
+        }
+    }
+
+    private void SetHintVisible(bool visible)
+    {
+        if (backgroundRenderer != null)
+        {
+            backgroundRenderer.enabled = visible;
+        }
+
+        if (hintText == null)
+        {
+            return;
+        }
+
+        if (!hintText.gameObject.activeSelf)
+        {
+            hintText.gameObject.SetActive(true);
+        }
+
+        hintText.enabled = visible;
+
+        if (hintRenderers == null)
+        {
+            hintRenderers = hintText.GetComponentsInChildren<Renderer>(true);
+        }
+
+        for (int i = 0; i < hintRenderers.Length; i++)
+        {
+            if (hintRenderers[i] != null)
+            {
+                hintRenderers[i].enabled = visible;
+            }
+        }
+    }
+
+    private static void SetWorldScale(Transform target, Vector3 worldScale)
+    {
+        Transform parent = target.parent;
+
+        if (parent == null)
+        {
+            target.localScale = worldScale;
+            return;
+        }
+
+        Vector3 parentScale = parent.lossyScale;
+        target.localScale = new Vector3(
+            SafeDivide(worldScale.x, parentScale.x),
+            SafeDivide(worldScale.y, parentScale.y),
+            SafeDivide(worldScale.z, parentScale.z));
+    }
+
+    private static float SafeDivide(float value, float divisor)
+    {
+        return Mathf.Abs(divisor) > 0.0001f ? value / divisor : value;
+    }
+}

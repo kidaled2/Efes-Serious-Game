@@ -29,6 +29,9 @@ public class MouseSnapZone : MonoBehaviour
     private MousePickupObject snappedObject;
 
     public UnityEvent<GameObject> OnSnapped => onSnapped;
+    public bool IsOccupied => snappedObject != null;
+    public Vector3 SnapPosition => GetSnapPosition();
+    public Quaternion SnapRotation => GetSnapRotation();
 
     private void Reset()
     {
