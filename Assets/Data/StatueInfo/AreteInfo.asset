@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c0b3852958fc04994673162ea6934d, type: 3}
+  m_Name: AreteInfo
+  m_EditorClassIdentifier: 
+  displayName: Arete
+  longDescription: "Erdem ve ahlaki m\xFCkemmellik anlam\u0131na gelir. Antik d\xFCnyada
+    bilgi, ancak erdemle birle\u015Fti\u011Finde ger\xE7ek de\u011Fer kazan\u0131rd\u0131.
+    Bu fig\xFCr, insan\u0131n en iyi h\xE2line ula\u015Fma idealini simgeler."

@@ -6,6 +6,7 @@ public class MousePickupInteractor : MonoBehaviour
     [Header("References")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Transform holdPoint;
+    [SerializeField] private StatueInfoPanel infoPanel;
 
     [Header("Interaction")]
     [SerializeField] private float interactDistance = 3f;
@@ -84,12 +85,15 @@ public class MousePickupInteractor : MonoBehaviour
             }
 
             heldObject = pickupObject;
+            infoPanel?.Show(heldObject);
             return;
         }
     }
 
     private void DropOrSnapHeldObject()
     {
+        infoPanel?.Hide();
+
         MouseSnapZone snapZone = MouseSnapZone.FindBestZoneFor(heldObject);
 
         if (snapZone != null && snapZone.TrySnap(heldObject))

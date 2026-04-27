@@ -4,6 +4,9 @@ using UnityEngine.Serialization;
 [DisallowMultipleComponent]
 public class MousePickupObject : MonoBehaviour
 {
+    [Header("Info")]
+    [SerializeField] private StatueInfoData statueInfo;
+
     [Header("Pickup")]
     [SerializeField] private bool canBePickedUp = true;
     [SerializeField] private bool canBePickedUpWhenSnapped;
@@ -33,6 +36,7 @@ public class MousePickupObject : MonoBehaviour
     private MouseSnapZone currentSnapZone;
 
     public bool CanBePickedUp => canBePickedUp && (!IsSnapped || canBePickedUpWhenSnapped);
+    public StatueInfoData StatueInfo => statueInfo;
     public bool IsHeld { get; private set; }
     public bool IsSnapped { get; private set; }
     public bool IsAvailableInWorld => !IsHeld && !IsSnapped;
