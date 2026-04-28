@@ -10,6 +10,7 @@ public class SnapZonePuzzleHint : MonoBehaviour
     [SerializeField] private TextMeshPro hintText;
     [SerializeField] private Renderer backgroundRenderer;
     [SerializeField] private Transform playerCamera;
+    [SerializeField] private MousePickupInteractor pickupInteractor;
 
     [Header("Hint")]
     [SerializeField] private string hintMessage;
@@ -47,6 +48,11 @@ public class SnapZonePuzzleHint : MonoBehaviour
             playerCamera = Camera.main.transform;
         }
 
+        if (pickupInteractor == null)
+        {
+            pickupInteractor = FindObjectOfType<MousePickupInteractor>();
+        }
+
         CachePulseMaterial();
         CacheHintText();
     }
@@ -59,8 +65,19 @@ public class SnapZonePuzzleHint : MonoBehaviour
         }
 
         bool isEmpty = snapZone == null || !snapZone.IsOccupied;
-        UpdatePulse(isEmpty);
+        UpdatePulse(isEmpty && IsHeldStatue());
         UpdateHint(isEmpty);
+    }
+
+    private bool IsHeldStatue()
+    {
+        if (pickupInteractor == null)
+        {
+            pickupInteractor = FindObjectOfType<MousePickupInteractor>();
+        }
+
+        MousePickupObject heldObject = pickupInteractor != null ? pickupInteractor.HeldObject : null;
+        return heldObject != null && (heldObject.StatueInfo != null || heldObject.CompareTag("StatuePickup"));
     }
 
     private void OnDisable()
@@ -191,31 +208,24 @@ public class SnapZonePuzzleHint : MonoBehaviour
 
         Transform hintTransform = hintText.transform;
         Vector3 hintPosition = snapPosition + hintWorldOffset;
-        hintTransform.position = hintPosition;
-        Vector3 lookDirection = hintPosition - playerCamera.position;
+        Quaternion fixedRotation = (snapZone != null ? snapZone.SnapRotation : transform.rotation) * Quaternion.Euler(0f, 180f, 0f);
 
-        if (lookDirection.sqrMagnitude > 0.0001f)
-        {
-            hintTransform.rotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
-        }
+        hintTransform.position = hintPosition;
+        hintTransform.rotation = fixedRotation;
 
         SetWorldScale(hintTransform, Vector3.one * Mathf.Max(0.001f, hintWorldScale));
-        UpdateBackgroundTransform(hintPosition, hintTransform.rotation, lookDirection);
+        UpdateBackgroundTransform(hintPosition, fixedRotation);
     }
 
-    private void UpdateBackgroundTransform(Vector3 hintPosition, Quaternion hintRotation, Vector3 lookDirection)
+    private void UpdateBackgroundTransform(Vector3 hintPosition, Quaternion hintRotation)
     {
         if (backgroundRenderer == null)
         {
             return;
         }
 
-        Vector3 behindTextOffset = lookDirection.sqrMagnitude > 0.0001f
-            ? lookDirection.normalized * BackgroundDepthOffset
-            : Vector3.zero;
-
         Transform backgroundTransform = backgroundRenderer.transform;
-        backgroundTransform.position = hintPosition + behindTextOffset;
+        backgroundTransform.position = hintPosition + hintRotation * Vector3.forward * BackgroundDepthOffset;
         backgroundTransform.rotation = hintRotation;
     }
 
