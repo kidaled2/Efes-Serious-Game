@@ -30,6 +30,7 @@ public class MouseSnapZone : MonoBehaviour
 
     public UnityEvent<GameObject> OnSnapped => onSnapped;
     public bool IsOccupied => snappedObject != null;
+    public MousePickupObject SnappedObject => snappedObject;
     public Vector3 SnapPosition => GetSnapPosition();
     public Quaternion SnapRotation => GetSnapRotation();
 
