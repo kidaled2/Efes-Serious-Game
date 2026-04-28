@@ -19,8 +19,17 @@ public class MousePickupInteractor : MonoBehaviour
     [SerializeField] private bool showCrosshair = true;
     [SerializeField] private Color crosshairColor = Color.white;
 
+    [Header("Grab Prompt")]
+    [SerializeField] private bool showGrabPrompt = true;
+    [SerializeField] private string grabPromptText = "E to grab";
+    [SerializeField] private Color grabPromptColor = Color.white;
+    [SerializeField] private int grabPromptFontSize = 18;
+    [SerializeField] private float grabPromptOffsetY = 28f;
+
     private MousePickupObject heldObject;
+    private MousePickupObject currentPickupTarget;
     private GUIStyle crosshairStyle;
+    private GUIStyle grabPromptStyle;
 
     public MousePickupObject HeldObject => heldObject;
 
@@ -36,6 +45,8 @@ public class MousePickupInteractor : MonoBehaviour
     {
         if (heldObject == null)
         {
+            currentPickupTarget = FindPickupTarget();
+
             if (Input.GetKeyDown(interactKey))
             {
                 TryPickup();
@@ -43,6 +54,8 @@ public class MousePickupInteractor : MonoBehaviour
 
             return;
         }
+
+        currentPickupTarget = null;
 
         if (Input.GetKeyDown(rotateHeldObjectKey))
         {
@@ -59,19 +72,26 @@ public class MousePickupInteractor : MonoBehaviour
 
     private void TryPickup()
     {
-        if (playerCamera == null || holdPoint == null)
+        MousePickupObject pickupObject = currentPickupTarget != null ? currentPickupTarget : FindPickupTarget();
+        if (pickupObject == null || !pickupObject.BeginHold())
         {
             return;
+        }
+
+        heldObject = pickupObject;
+        currentPickupTarget = null;
+        infoPanel?.Show(heldObject);
+    }
+
+    private MousePickupObject FindPickupTarget()
+    {
+        if (playerCamera == null || holdPoint == null)
+        {
+            return null;
         }
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-
         RaycastHit[] hits = Physics.RaycastAll(ray, interactDistance, interactableLayers, QueryTriggerInteraction.Ignore);
-
-        if (hits.Length == 0)
-        {
-            return;
-        }
 
         Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
 
@@ -79,15 +99,15 @@ public class MousePickupInteractor : MonoBehaviour
         {
             MousePickupObject pickupObject = hits[i].collider.GetComponentInParent<MousePickupObject>();
 
-            if (pickupObject == null || !pickupObject.BeginHold())
+            if (pickupObject == null || !pickupObject.CanBePickedUp)
             {
                 continue;
             }
 
-            heldObject = pickupObject;
-            infoPanel?.Show(heldObject);
-            return;
+            return pickupObject;
         }
+
+        return null;
     }
 
     private void DropOrSnapHeldObject()
@@ -108,12 +128,12 @@ public class MousePickupInteractor : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!showCrosshair)
+        if (!showCrosshair && !showGrabPrompt)
         {
             return;
         }
 
-        if (crosshairStyle == null)
+        if (showCrosshair && crosshairStyle == null)
         {
             crosshairStyle = new GUIStyle(GUI.skin.label)
             {
@@ -124,11 +144,32 @@ public class MousePickupInteractor : MonoBehaviour
         }
 
         Color previousColor = GUI.color;
-        GUI.color = crosshairColor;
 
         float size = 32f;
         Rect rect = new Rect((Screen.width - size) * 0.5f, (Screen.height - size) * 0.5f, size, size);
-        GUI.Label(rect, "+", crosshairStyle);
+
+        if (showCrosshair)
+        {
+            GUI.color = crosshairColor;
+            GUI.Label(rect, "+", crosshairStyle);
+        }
+
+        if (showGrabPrompt && heldObject == null && currentPickupTarget != null)
+        {
+            if (grabPromptStyle == null || grabPromptStyle.fontSize != grabPromptFontSize)
+            {
+                grabPromptStyle = new GUIStyle(GUI.skin.label)
+                {
+                    alignment = TextAnchor.MiddleCenter,
+                    fontSize = grabPromptFontSize,
+                    fontStyle = FontStyle.Bold
+                };
+            }
+
+            GUI.color = grabPromptColor;
+            Rect promptRect = new Rect(0f, rect.yMax + grabPromptOffsetY, Screen.width, 32f);
+            GUI.Label(promptRect, grabPromptText, grabPromptStyle);
+        }
 
         GUI.color = previousColor;
     }
