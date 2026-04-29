@@ -20,7 +20,7 @@ public class StatuePlacementPuzzleManager : MonoBehaviour
 
     [Header("Gate")]
     [SerializeField] private Transform gateRoot;
-    [SerializeField] private float openGateLocalY = 3.75f;
+    [SerializeField] private float openGateLocalY = 5.88f;
     [SerializeField] private float gateMoveSpeed = 1.5f;
     [SerializeField] private AudioSource gateAudioSource;
     [SerializeField] private AudioClip gateOpenClip;

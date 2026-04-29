@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c0b3852958fc04994673162ea6934d, type: 3}
+  m_Name: CeramicVaseInfo
+  m_EditorClassIdentifier: 
+  displayName: Seramik Vazo
+  longDescription: "Bu buluntu, antik d\xF6nemde depolama ve ta\u015F\u0131ma amac\u0131yla kullan\u0131lan bir seramik vazodur.\nSeramik eserler tarih\xEE ya\u015Fam hakk\u0131nda \xF6nemli bilgiler sunar; ancak kaz\u0131 sonras\u0131 \xE7atlama ve k\u0131r\u0131lma riski ta\u015F\u0131rlar.\nBu nedenle destekli ve darbeye kar\u015F\u0131 korunakl\u0131 bir kutuda saklanmal\u0131d\u0131r."
