@@ -22,12 +22,14 @@ public class MousePickupInteractor : MonoBehaviour
     [Header("Grab Prompt")]
     [SerializeField] private bool showGrabPrompt = true;
     [SerializeField] private string grabPromptText = "E to grab";
+    [SerializeField] private string digPromptText = "E to dig";
     [SerializeField] private Color grabPromptColor = Color.white;
     [SerializeField] private int grabPromptFontSize = 18;
     [SerializeField] private float grabPromptOffsetY = 28f;
 
     private MousePickupObject heldObject;
     private MousePickupObject currentPickupTarget;
+    private ArchaeologyDigSite currentDigTarget;
     private GUIStyle crosshairStyle;
     private GUIStyle grabPromptStyle;
 
@@ -45,16 +47,23 @@ public class MousePickupInteractor : MonoBehaviour
     {
         if (heldObject == null)
         {
-            currentPickupTarget = FindPickupTarget();
+            currentDigTarget = FindDigTarget();
+            currentPickupTarget = currentDigTarget == null ? FindPickupTarget() : null;
 
             if (Input.GetKeyDown(interactKey))
             {
+                if (TryDig())
+                {
+                    return;
+                }
+
                 TryPickup();
             }
 
             return;
         }
 
+        currentDigTarget = null;
         currentPickupTarget = null;
 
         if (Input.GetKeyDown(rotateHeldObjectKey))
@@ -68,6 +77,19 @@ public class MousePickupInteractor : MonoBehaviour
         {
             DropOrSnapHeldObject();
         }
+    }
+
+    private bool TryDig()
+    {
+        ArchaeologyDigSite digSite = currentDigTarget != null ? currentDigTarget : FindDigTarget();
+        if (digSite == null || !digSite.DigOnce())
+        {
+            return false;
+        }
+
+        currentDigTarget = digSite.CanDig ? digSite : null;
+        currentPickupTarget = null;
+        return true;
     }
 
     private void TryPickup()
@@ -105,6 +127,33 @@ public class MousePickupInteractor : MonoBehaviour
             }
 
             return pickupObject;
+        }
+
+        return null;
+    }
+
+    private ArchaeologyDigSite FindDigTarget()
+    {
+        if (playerCamera == null)
+        {
+            return null;
+        }
+
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        RaycastHit[] hits = Physics.RaycastAll(ray, interactDistance, interactableLayers, QueryTriggerInteraction.Ignore);
+
+        Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            ArchaeologyDigSite digSite = hits[i].collider.GetComponentInParent<ArchaeologyDigSite>();
+
+            if (digSite == null || !digSite.CanDigFromCollider(hits[i].collider))
+            {
+                continue;
+            }
+
+            return digSite;
         }
 
         return null;
@@ -154,7 +203,9 @@ public class MousePickupInteractor : MonoBehaviour
             GUI.Label(rect, "+", crosshairStyle);
         }
 
-        if (showGrabPrompt && heldObject == null && currentPickupTarget != null)
+        bool hasPromptTarget = heldObject == null && (currentDigTarget != null || currentPickupTarget != null);
+
+        if (showGrabPrompt && hasPromptTarget)
         {
             if (grabPromptStyle == null || grabPromptStyle.fontSize != grabPromptFontSize)
             {
@@ -166,9 +217,13 @@ public class MousePickupInteractor : MonoBehaviour
                 };
             }
 
+            string promptText = currentDigTarget != null
+                ? (!string.IsNullOrWhiteSpace(currentDigTarget.PromptText) ? currentDigTarget.PromptText : digPromptText)
+                : grabPromptText;
+
             GUI.color = grabPromptColor;
             Rect promptRect = new Rect(0f, rect.yMax + grabPromptOffsetY, Screen.width, 32f);
-            GUI.Label(promptRect, grabPromptText, grabPromptStyle);
+            GUI.Label(promptRect, promptText, grabPromptStyle);
         }
 
         GUI.color = previousColor;
