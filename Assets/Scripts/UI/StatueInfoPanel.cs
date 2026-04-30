@@ -15,6 +15,7 @@ public class StatueInfoPanel : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.2f;
 
     private Coroutine fadeRoutine;
+    private Coroutine autoHideRoutine;
 
     private void Awake()
     {
@@ -41,22 +42,40 @@ public class StatueInfoPanel : MonoBehaviour
             return;
         }
 
-        if (titleText != null)
-        {
-            titleText.text = info.DisplayName;
-        }
-
-        if (bodyText != null)
-        {
-            bodyText.text = info.LongDescription;
-        }
-
+        CancelAutoHide();
+        SetText(info.DisplayName, info.LongDescription);
         StartFade(1f, false);
+    }
+
+    public void ShowMessage(string title, string body, float autoHideDelay = 4f)
+    {
+        CancelAutoHide();
+        SetText(title, body);
+        StartFade(1f, false);
+
+        if (autoHideDelay > 0f)
+        {
+            autoHideRoutine = StartCoroutine(HideAfterDelay(autoHideDelay));
+        }
     }
 
     public void Hide()
     {
+        CancelAutoHide();
         StartFade(0f, true);
+    }
+
+    private void SetText(string title, string body)
+    {
+        if (titleText != null)
+        {
+            titleText.text = title;
+        }
+
+        if (bodyText != null)
+        {
+            bodyText.text = body;
+        }
     }
 
     private void StartFade(float targetAlpha, bool disableAfterFade)
@@ -75,6 +94,22 @@ public class StatueInfoPanel : MonoBehaviour
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
         fadeRoutine = StartCoroutine(FadeTo(targetAlpha, disableAfterFade));
+    }
+
+    private IEnumerator HideAfterDelay(float delay)
+    {
+        yield return new WaitForSecondsRealtime(Mathf.Max(0.01f, delay));
+        autoHideRoutine = null;
+        StartFade(0f, true);
+    }
+
+    private void CancelAutoHide()
+    {
+        if (autoHideRoutine != null)
+        {
+            StopCoroutine(autoHideRoutine);
+            autoHideRoutine = null;
+        }
     }
 
     private IEnumerator FadeTo(float targetAlpha, bool disableAfterFade)

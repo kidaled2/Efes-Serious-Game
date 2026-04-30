@@ -13,10 +13,15 @@ public class SnapZonePuzzleHint : MonoBehaviour
     [SerializeField] private MousePickupInteractor pickupInteractor;
 
     [Header("Hint")]
+    [SerializeField] private Transform hintPositionTarget;
     [SerializeField] private string hintMessage;
     [SerializeField] private float hintRange = 4f;
     [SerializeField] private Vector3 hintWorldOffset = new Vector3(1f, 1.4f, 0f);
     [SerializeField] private float hintWorldScale = 0.1f;
+    [SerializeField] private bool facePlayerCamera;
+
+    [Header("Activation")]
+    [SerializeField] private string acceptedHeldObjectTag = "StatuePickup";
 
     [Header("Pulse")]
     [SerializeField] private Color pulseColor = new Color(0.105f, 0.165f, 0.42f, 1f);
@@ -65,11 +70,11 @@ public class SnapZonePuzzleHint : MonoBehaviour
         }
 
         bool isEmpty = snapZone == null || !snapZone.IsOccupied;
-        UpdatePulse(isEmpty && IsHeldStatue());
+        UpdatePulse(isEmpty && IsHeldAcceptedObject());
         UpdateHint(isEmpty);
     }
 
-    private bool IsHeldStatue()
+    private bool IsHeldAcceptedObject()
     {
         if (pickupInteractor == null)
         {
@@ -77,7 +82,14 @@ public class SnapZonePuzzleHint : MonoBehaviour
         }
 
         MousePickupObject heldObject = pickupInteractor != null ? pickupInteractor.HeldObject : null;
-        return heldObject != null && (heldObject.StatueInfo != null || heldObject.CompareTag("StatuePickup"));
+
+        if (heldObject == null)
+        {
+            return false;
+        }
+
+        return string.IsNullOrWhiteSpace(acceptedHeldObjectTag)
+            || heldObject.CompareTag(acceptedHeldObjectTag);
     }
 
     private void OnDisable()
@@ -197,8 +209,8 @@ public class SnapZonePuzzleHint : MonoBehaviour
             return;
         }
 
-        Vector3 snapPosition = snapZone != null ? snapZone.SnapPosition : transform.position;
-        bool shouldShow = Vector3.Distance(playerCamera.position, snapPosition) <= Mathf.Max(0f, hintRange);
+        Vector3 hintBasePosition = GetHintBasePosition();
+        bool shouldShow = Vector3.Distance(playerCamera.position, hintBasePosition) <= Mathf.Max(0f, hintRange);
         SetHintVisible(shouldShow);
 
         if (!shouldShow)
@@ -207,14 +219,39 @@ public class SnapZonePuzzleHint : MonoBehaviour
         }
 
         Transform hintTransform = hintText.transform;
-        Vector3 hintPosition = snapPosition + hintWorldOffset;
-        Quaternion fixedRotation = (snapZone != null ? snapZone.SnapRotation : transform.rotation) * Quaternion.Euler(0f, 180f, 0f);
+        Vector3 hintPosition = hintBasePosition + hintWorldOffset;
+        Quaternion hintRotation = GetHintRotation(hintPosition);
 
         hintTransform.position = hintPosition;
-        hintTransform.rotation = fixedRotation;
+        hintTransform.rotation = hintRotation;
 
         SetWorldScale(hintTransform, Vector3.one * Mathf.Max(0.001f, hintWorldScale));
-        UpdateBackgroundTransform(hintPosition, fixedRotation);
+        UpdateBackgroundTransform(hintPosition, hintRotation);
+    }
+
+    private Vector3 GetHintBasePosition()
+    {
+        if (hintPositionTarget != null)
+        {
+            return hintPositionTarget.position;
+        }
+
+        return snapZone != null ? snapZone.SnapPosition : transform.position;
+    }
+
+    private Quaternion GetHintRotation(Vector3 hintPosition)
+    {
+        if (facePlayerCamera && playerCamera != null)
+        {
+            Vector3 lookDirection = hintPosition - playerCamera.position;
+
+            if (lookDirection.sqrMagnitude > 0.0001f)
+            {
+                return Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
+            }
+        }
+
+        return (snapZone != null ? snapZone.SnapRotation : transform.rotation) * Quaternion.Euler(0f, 180f, 0f);
     }
 
     private void UpdateBackgroundTransform(Vector3 hintPosition, Quaternion hintRotation)

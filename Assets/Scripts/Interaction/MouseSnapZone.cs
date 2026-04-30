@@ -33,6 +33,7 @@ public class MouseSnapZone : MonoBehaviour
     public MousePickupObject SnappedObject => snappedObject;
     public Vector3 SnapPosition => GetSnapPosition();
     public Quaternion SnapRotation => GetSnapRotation();
+    public float SnapRadius => Mathf.Max(0f, snapRadius);
 
     private void Reset()
     {

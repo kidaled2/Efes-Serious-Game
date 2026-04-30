@@ -36,6 +36,7 @@ public class MousePickupObject : MonoBehaviour
     private MouseSnapZone currentSnapZone;
 
     public bool CanBePickedUp => canBePickedUp && (!IsSnapped || canBePickedUpWhenSnapped);
+    public bool CanBePickedUpWhenSnapped => canBePickedUpWhenSnapped;
     public StatueInfoData StatueInfo => statueInfo;
     public bool IsHeld { get; private set; }
     public bool IsSnapped { get; private set; }
@@ -45,6 +46,11 @@ public class MousePickupObject : MonoBehaviour
     {
         RefreshCachedReferences();
         originalLocalScale = transform.localScale;
+    }
+
+    public void SetCanBePickedUpWhenSnapped(bool value)
+    {
+        canBePickedUpWhenSnapped = value;
     }
 
     public bool BeginHold()

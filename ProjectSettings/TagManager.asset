@@ -9,6 +9,7 @@ TagManager:
   - Sophia
   - Apeth
   - StatuePickup
+  - ArchaeologyPickup
   layers:
   - Default
   - TransparentFX
