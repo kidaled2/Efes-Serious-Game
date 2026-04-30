@@ -73,8 +73,7 @@ public class MousePickupObject : MonoBehaviour
 
         if (cachedRigidbody != null)
         {
-            cachedRigidbody.velocity = Vector3.zero;
-            cachedRigidbody.angularVelocity = Vector3.zero;
+            ClearRigidbodyMotionIfDynamic();
             cachedRigidbody.useGravity = false;
             cachedRigidbody.isKinematic = true;
             cachedRigidbody.constraints = RigidbodyConstraints.None;
@@ -133,8 +132,8 @@ public class MousePickupObject : MonoBehaviour
 
         if (makeDynamicOnDrop && cachedRigidbody != null)
         {
-            cachedRigidbody.velocity = Vector3.zero;
-            cachedRigidbody.angularVelocity = Vector3.zero;
+            DisableIllegalDynamicMeshColliders();
+            ClearRigidbodyMotionIfDynamic();
             cachedRigidbody.useGravity = dropUsesGravity;
             cachedRigidbody.isKinematic = false;
             cachedRigidbody.constraints = RigidbodyConstraints.None;
@@ -161,8 +160,7 @@ public class MousePickupObject : MonoBehaviour
 
         if (cachedRigidbody != null)
         {
-            cachedRigidbody.velocity = Vector3.zero;
-            cachedRigidbody.angularVelocity = Vector3.zero;
+            ClearRigidbodyMotionIfDynamic();
             cachedRigidbody.useGravity = false;
             cachedRigidbody.isKinematic = true;
 
@@ -191,6 +189,36 @@ public class MousePickupObject : MonoBehaviour
     {
         cachedRigidbody = GetComponent<Rigidbody>();
         cachedColliders = GetComponentsInChildren<Collider>(true);
+    }
+
+    private void DisableIllegalDynamicMeshColliders()
+    {
+        MeshCollider[] meshColliders = GetComponentsInChildren<MeshCollider>(true);
+
+        for (int i = 0; i < meshColliders.Length; i++)
+        {
+            MeshCollider meshCollider = meshColliders[i];
+
+            if (meshCollider == null || meshCollider.convex)
+            {
+                continue;
+            }
+
+            meshCollider.enabled = false;
+        }
+
+        RefreshCachedReferences();
+    }
+
+    private void ClearRigidbodyMotionIfDynamic()
+    {
+        if (cachedRigidbody == null || cachedRigidbody.isKinematic)
+        {
+            return;
+        }
+
+        cachedRigidbody.velocity = Vector3.zero;
+        cachedRigidbody.angularVelocity = Vector3.zero;
     }
 
     private void CacheRigidbodyState()

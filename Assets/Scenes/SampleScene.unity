@@ -122,6 +122,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &41373861 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2775443827763275345, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
+  m_PrefabInstance: {fileID: 612718622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &41373865
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41373861}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5461320835613783329, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
 --- !u!1 &43554313
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,13 +593,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 4.5
-  m_fontSizeBase: 4.5
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1749,7 +1776,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3722047945192999456, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 799155967}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2775443827763275345, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1845003875}
   m_SourcePrefab: {fileID: 100100000, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
 --- !u!4 &472564874 stripped
 Transform:
@@ -2050,13 +2080,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 4.5
-  m_fontSizeBase: 4.5
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -2403,7 +2433,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3722047945192999456, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1032752044}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2775443827763275345, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 41373865}
   m_SourcePrefab: {fileID: 100100000, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
 --- !u!1 &625596351
 GameObject:
@@ -2999,7 +3032,7 @@ MonoBehaviour:
   hintMessage: "Ta\u015F Yaz\u0131t Par\xE7as\u0131"
   hintRange: 4
   hintWorldOffset: {x: 0, y: 0.45, z: 0}
-  hintWorldScale: 0.51
+  hintWorldScale: 0.08
   pulseColor: {r: 0, g: 1, b: 0, a: 1}
   pulseSpeed: 5
   minEmission: 0
@@ -3938,7 +3971,7 @@ MonoBehaviour:
   hintMessage: Cam Buluntu
   hintRange: 4
   hintWorldOffset: {x: 0, y: 0.45, z: 0}
-  hintWorldScale: 0.53
+  hintWorldScale: 0.08
   pulseColor: {r: 0, g: 1, b: 0, a: 1}
   pulseSpeed: 5
   minEmission: 0
@@ -4658,6 +4691,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2105000010}
   m_SourcePrefab: {fileID: 100100000, guid: baf7e5ea812a9bb4b967227427c16a83, type: 3}
+--- !u!1 &1155014294 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
+  m_PrefabInstance: {fileID: 1876496556}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1156854792 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 351879998697579116, guid: fd2e2ae2338416d418a0b5d801651b21, type: 3}
@@ -6409,6 +6447,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1845003871 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2775443827763275345, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
+  m_PrefabInstance: {fileID: 472564873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1845003875
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845003871}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5461320835613783329, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
 --- !u!4 &1855511736 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2150925402938223260, guid: baf7e5ea812a9bb4b967227427c16a83, type: 3}
@@ -6705,13 +6770,38 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1412389129}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1876496560}
   m_SourcePrefab: {fileID: 100100000, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
 --- !u!4 &1876496557 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
   m_PrefabInstance: {fileID: 1876496556}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &1876496560
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155014294}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5461320835613783329, guid: 227611ba163991f45a0b977140b77ca9, type: 3}
 --- !u!1 &1893036847 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1026652104136333883, guid: fd2e2ae2338416d418a0b5d801651b21, type: 3}
@@ -7297,6 +7387,12 @@ MonoBehaviour:
   - {fileID: 1412389128}
   requiredDigCount: 3
   promptText: E to dig
+  digParticles: {fileID: 0}
+  createFallbackDigParticles: 1
+  digParticleCount: 12
+  digParticleLifetime: 0.35
+  digParticleSize: 0.09
+  digParticleSpeed: 0.75
   revealObject: {fileID: 2105000002}
   revealParticles: {fileID: 0}
   deactivateRevealObjectOnStart: 1

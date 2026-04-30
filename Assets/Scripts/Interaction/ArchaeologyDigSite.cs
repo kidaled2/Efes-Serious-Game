@@ -8,6 +8,14 @@ public class ArchaeologyDigSite : MonoBehaviour
     [SerializeField] private int requiredDigCount = 3;
     [SerializeField] private string promptText = "E to dig";
 
+    [Header("Dig Particles")]
+    [SerializeField] private ParticleSystem digParticles;
+    [SerializeField] private bool createFallbackDigParticles = true;
+    [SerializeField] private int digParticleCount = 12;
+    [SerializeField] private float digParticleLifetime = 0.35f;
+    [SerializeField] private float digParticleSize = 0.09f;
+    [SerializeField] private float digParticleSpeed = 0.75f;
+
     [Header("Reveal")]
     [SerializeField] private GameObject revealObject;
     [SerializeField] private ParticleSystem revealParticles;
@@ -43,8 +51,10 @@ public class ArchaeologyDigSite : MonoBehaviour
             return false;
         }
 
+        Vector3 digEffectPosition = GetCurrentDirtLayerPosition();
         HideCurrentDirtLayer();
         digCount++;
+        PlayDigParticles(digEffectPosition);
 
         if (digCount >= DigCountLimit)
         {
@@ -109,6 +119,39 @@ public class ArchaeologyDigSite : MonoBehaviour
         PlayRevealParticles();
     }
 
+    private void PlayDigParticles(Vector3 position)
+    {
+        if (digParticles != null)
+        {
+            digParticles.transform.position = position;
+            digParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            digParticles.Play();
+            return;
+        }
+
+        if (!createFallbackDigParticles)
+        {
+            return;
+        }
+
+        GameObject effect = new GameObject("DigDustParticles_Runtime");
+        effect.transform.position = position;
+
+        ParticleSystem particleSystem = effect.AddComponent<ParticleSystem>();
+        particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        ConfigureFallbackParticles(
+            particleSystem,
+            0.25f,
+            digParticleLifetime,
+            digParticleSpeed,
+            digParticleSize,
+            digParticleCount,
+            0.2f);
+        particleSystem.Play();
+
+        Destroy(effect, digParticleLifetime + 0.5f);
+    }
+
     private void PlayRevealParticles()
     {
         if (revealParticles != null)
@@ -128,20 +171,38 @@ public class ArchaeologyDigSite : MonoBehaviour
         effect.transform.position = GetRevealPosition();
 
         ParticleSystem particleSystem = effect.AddComponent<ParticleSystem>();
-        ConfigureFallbackParticles(particleSystem);
+        particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        ConfigureFallbackParticles(
+            particleSystem,
+            0.6f,
+            fallbackParticleLifetime,
+            1.4f,
+            0.22f,
+            fallbackParticleCount,
+            0.45f);
         particleSystem.Play();
 
         Destroy(effect, fallbackParticleLifetime + 1f);
     }
 
-    private void ConfigureFallbackParticles(ParticleSystem particleSystem)
+    private void ConfigureFallbackParticles(
+        ParticleSystem particleSystem,
+        float duration,
+        float lifetime,
+        float speed,
+        float size,
+        int particleCount,
+        float radius)
     {
+        particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
         ParticleSystem.MainModule main = particleSystem.main;
-        main.duration = 0.6f;
+        main.playOnAwake = false;
+        main.duration = Mathf.Max(0.1f, duration);
         main.loop = false;
-        main.startLifetime = Mathf.Max(0.1f, fallbackParticleLifetime);
-        main.startSpeed = 1.4f;
-        main.startSize = 0.22f;
+        main.startLifetime = Mathf.Max(0.1f, lifetime);
+        main.startSpeed = Mathf.Max(0.01f, speed);
+        main.startSize = Mathf.Max(0.01f, size);
         main.startColor = fallbackDustColor;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
 
@@ -149,12 +210,12 @@ public class ArchaeologyDigSite : MonoBehaviour
         emission.rateOverTime = 0f;
         emission.SetBursts(new[]
         {
-            new ParticleSystem.Burst(0f, (short)Mathf.Max(1, fallbackParticleCount))
+            new ParticleSystem.Burst(0f, (short)Mathf.Max(1, particleCount))
         });
 
         ParticleSystem.ShapeModule shape = particleSystem.shape;
         shape.shapeType = ParticleSystemShapeType.Hemisphere;
-        shape.radius = 0.45f;
+        shape.radius = Mathf.Max(0.01f, radius);
 
         ParticleSystemRenderer particleRenderer = particleSystem.GetComponent<ParticleSystemRenderer>();
         particleRenderer.renderMode = ParticleSystemRenderMode.Billboard;
@@ -212,6 +273,30 @@ public class ArchaeologyDigSite : MonoBehaviour
 
         fallbackParticleMaterial = material;
         return fallbackParticleMaterial;
+    }
+
+    private Vector3 GetCurrentDirtLayerPosition()
+    {
+        GameObject currentLayer = GetCurrentDirtLayer();
+        if (currentLayer == null)
+        {
+            return transform.position;
+        }
+
+        Renderer[] renderers = currentLayer.GetComponentsInChildren<Renderer>(true);
+        if (renderers.Length == 0)
+        {
+            return currentLayer.transform.position;
+        }
+
+        Bounds bounds = renderers[0].bounds;
+
+        for (int i = 1; i < renderers.Length; i++)
+        {
+            bounds.Encapsulate(renderers[i].bounds);
+        }
+
+        return bounds.center;
     }
 
     private Vector3 GetRevealPosition()
