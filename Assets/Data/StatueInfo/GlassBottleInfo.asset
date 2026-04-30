@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c0b3852958fc04994673162ea6934d, type: 3}
+  m_Name: GlassBottleInfo
+  m_EditorClassIdentifier: 
+  displayName: Cam Buluntu
+  longDescription: "Bu eser, antik d\xF6nemde s\u0131v\u0131 veya de\u011Ferli k\xFC\xE7\xFCk
+    maddelerin saklanmas\u0131nda kullan\u0131lm\u0131\u015F cam bir kapt\u0131r.\nCam
+    eserler arkeolojik a\xE7\u0131dan \xE7ok de\u011Ferlidir; ancak ince yap\u0131lar\u0131
+    nedeniyle titre\u015Fim, bask\u0131 ve darbeye kar\u015F\u0131 olduk\xE7a hassast\u0131rlar.\nBu
+    nedenle ayr\u0131 b\xF6lmeli ve ekstra korumal\u0131 bir alanda saklanmal\u0131d\u0131r."
