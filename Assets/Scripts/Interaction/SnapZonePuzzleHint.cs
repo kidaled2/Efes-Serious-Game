@@ -40,6 +40,10 @@ public class SnapZonePuzzleHint : MonoBehaviour
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private const float BackgroundDepthOffset = 0.03f;
+    private const float BackgroundHorizontalPadding = 0.35f;
+    private const float BackgroundVerticalPadding = 0.18f;
+    private const float BackgroundMinWidth = 0.8f;
+    private const float BackgroundMinHeight = 0.28f;
 
     private void Awake()
     {
@@ -264,6 +268,22 @@ public class SnapZonePuzzleHint : MonoBehaviour
         Transform backgroundTransform = backgroundRenderer.transform;
         backgroundTransform.position = hintPosition + hintRotation * Vector3.forward * BackgroundDepthOffset;
         backgroundTransform.rotation = hintRotation;
+        SetWorldScale(backgroundTransform, GetBackgroundWorldScale());
+    }
+
+    private Vector3 GetBackgroundWorldScale()
+    {
+        hintText.ForceMeshUpdate();
+
+        Bounds textBounds = hintText.textBounds;
+        Vector3 textScale = hintText.transform.lossyScale;
+        float width = Mathf.Abs(textBounds.size.x * textScale.x) + BackgroundHorizontalPadding;
+        float height = Mathf.Abs(textBounds.size.y * textScale.y) + BackgroundVerticalPadding;
+
+        return new Vector3(
+            Mathf.Max(BackgroundMinWidth, width),
+            Mathf.Max(BackgroundMinHeight, height),
+            1f);
     }
 
     private void RestorePulseMaterial()

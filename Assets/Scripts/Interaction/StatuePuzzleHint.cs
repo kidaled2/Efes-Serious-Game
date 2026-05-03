@@ -7,6 +7,7 @@ public class StatuePuzzleHint : MonoBehaviour
     [Header("References")]
     [SerializeField] private MousePickupObject pickupObject;
     [SerializeField] private TextMeshPro hintText;
+    [SerializeField] private Renderer backgroundRenderer;
     [SerializeField] private Transform playerCamera;
 
     [Header("Hint")]
@@ -29,6 +30,11 @@ public class StatuePuzzleHint : MonoBehaviour
     private MaterialGlobalIlluminationFlags[][] originalGlobalIlluminationFlags;
 
     private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+    private const float BackgroundDepthOffset = 0.03f;
+    private const float BackgroundHorizontalPadding = 0.35f;
+    private const float BackgroundVerticalPadding = 0.18f;
+    private const float BackgroundMinWidth = 0.8f;
+    private const float BackgroundMinHeight = 0.28f;
 
     private void Awake()
     {
@@ -114,7 +120,9 @@ public class StatuePuzzleHint : MonoBehaviour
         {
             Renderer currentRenderer = renderers[rendererIndex];
 
-            if (currentRenderer == null || (hintText != null && currentRenderer.transform.IsChildOf(hintText.transform)))
+            if (currentRenderer == null
+                || currentRenderer == backgroundRenderer
+                || (hintText != null && currentRenderer.transform.IsChildOf(hintText.transform)))
             {
                 continue;
             }
@@ -144,6 +152,16 @@ public class StatuePuzzleHint : MonoBehaviour
 
     private void UpdateGlow(bool isAvailable)
     {
+        if (runtimeMaterials == null)
+        {
+            CacheRuntimeMaterials();
+        }
+
+        if (runtimeMaterials == null)
+        {
+            return;
+        }
+
         if (!isAvailable)
         {
             RestoreEmission();
@@ -208,6 +226,7 @@ public class StatuePuzzleHint : MonoBehaviour
         }
 
         SetWorldScale(hintTransform, Vector3.one * Mathf.Max(0.001f, hintWorldScale));
+        UpdateBackgroundTransform(hintTransform.position, hintTransform.rotation);
     }
 
     private Bounds GetStatueBounds()
@@ -245,11 +264,45 @@ public class StatuePuzzleHint : MonoBehaviour
 
     private bool IsHintRenderer(Renderer currentRenderer)
     {
-        return hintText != null && currentRenderer.transform.IsChildOf(hintText.transform);
+        return currentRenderer == backgroundRenderer
+            || (hintText != null && currentRenderer.transform.IsChildOf(hintText.transform));
+    }
+
+    private void UpdateBackgroundTransform(Vector3 hintPosition, Quaternion hintRotation)
+    {
+        if (backgroundRenderer == null)
+        {
+            return;
+        }
+
+        Transform backgroundTransform = backgroundRenderer.transform;
+        backgroundTransform.position = hintPosition + hintRotation * Vector3.forward * BackgroundDepthOffset;
+        backgroundTransform.rotation = hintRotation;
+        SetWorldScale(backgroundTransform, GetBackgroundWorldScale());
+    }
+
+    private Vector3 GetBackgroundWorldScale()
+    {
+        hintText.ForceMeshUpdate();
+
+        Bounds textBounds = hintText.textBounds;
+        Vector3 textScale = hintText.transform.lossyScale;
+        float width = Mathf.Abs(textBounds.size.x * textScale.x) + BackgroundHorizontalPadding;
+        float height = Mathf.Abs(textBounds.size.y * textScale.y) + BackgroundVerticalPadding;
+
+        return new Vector3(
+            Mathf.Max(BackgroundMinWidth, width),
+            Mathf.Max(BackgroundMinHeight, height),
+            1f);
     }
 
     private void SetHintVisible(bool visible)
     {
+        if (backgroundRenderer != null)
+        {
+            backgroundRenderer.enabled = visible;
+        }
+
         if (hintText == null)
         {
             return;
@@ -278,6 +331,11 @@ public class StatuePuzzleHint : MonoBehaviour
 
     private void RestoreEmission()
     {
+        if (runtimeMaterials == null)
+        {
+            CacheRuntimeMaterials();
+        }
+
         if (runtimeMaterials == null)
         {
             return;
