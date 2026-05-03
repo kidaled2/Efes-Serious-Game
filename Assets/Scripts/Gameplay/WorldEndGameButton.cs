@@ -9,6 +9,7 @@ public class WorldEndGameButton : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Collider interactionCollider;
     [SerializeField] private MousePickupInteractor pickupInteractor;
+    [SerializeField] private AssessmentQuizManager assessmentQuizManager;
 
     [Header("Interaction")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
@@ -42,6 +43,11 @@ public class WorldEndGameButton : MonoBehaviour
         {
             pickupInteractor = FindObjectOfType<MousePickupInteractor>();
         }
+
+        if (assessmentQuizManager == null)
+        {
+            assessmentQuizManager = FindObjectOfType<AssessmentQuizManager>();
+        }
     }
 
     private void Update()
@@ -56,11 +62,16 @@ public class WorldEndGameButton : MonoBehaviour
             pickupInteractor = FindObjectOfType<MousePickupInteractor>();
         }
 
+        if (assessmentQuizManager == null)
+        {
+            assessmentQuizManager = FindObjectOfType<AssessmentQuizManager>();
+        }
+
         isTargeted = IsTargetedByPlayer();
 
         if (isTargeted && Input.GetKeyDown(interactKey))
         {
-            ReturnToMainMenu();
+            ShowPostTest();
         }
     }
 
@@ -103,8 +114,14 @@ public class WorldEndGameButton : MonoBehaviour
         return false;
     }
 
-    private void ReturnToMainMenu()
+    private void ShowPostTest()
     {
+        if (assessmentQuizManager != null)
+        {
+            assessmentQuizManager.ShowPostTest();
+            return;
+        }
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         SceneManager.LoadScene(mainMenuSceneName, LoadSceneMode.Single);
