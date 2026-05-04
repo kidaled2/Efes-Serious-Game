@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 [DisallowMultipleComponent]
 public class WorldEndGameButton : MonoBehaviour
 {
+    public event Action Pressed;
+
     [Header("References")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Collider interactionCollider;
@@ -116,6 +118,8 @@ public class WorldEndGameButton : MonoBehaviour
 
     private void ShowPostTest()
     {
+        Pressed?.Invoke();
+
         if (assessmentQuizManager != null)
         {
             assessmentQuizManager.ShowPostTest();

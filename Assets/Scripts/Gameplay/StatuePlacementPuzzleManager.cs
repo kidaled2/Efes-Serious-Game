@@ -4,6 +4,9 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class StatuePlacementPuzzleManager : MonoBehaviour
 {
+    public event Action<int, int> ProgressChanged;
+    public event Action Completed;
+
     [Serializable]
     private class StatuePlacement
     {
@@ -49,7 +52,9 @@ public class StatuePlacementPuzzleManager : MonoBehaviour
     private bool puzzleCompleted;
     private bool gateOpenSoundPlayed;
 
-    private int TotalPlacements => placements != null ? placements.Length : 0;
+    public int TotalPlacements => placements != null ? placements.Length : 0;
+    public int CompletedCount => CountCorrectPlacements();
+    public bool IsCompleted => puzzleCompleted || (TotalPlacements > 0 && CompletedCount >= TotalPlacements);
 
     private void Start()
     {
@@ -158,12 +163,14 @@ public class StatuePlacementPuzzleManager : MonoBehaviour
         if (forceUpdate || completedCount != lastCompletedCount)
         {
             questListUI?.SetStatuePlacementProgress(completedCount, totalPlacements);
+            ProgressChanged?.Invoke(completedCount, totalPlacements);
             lastCompletedCount = completedCount;
         }
 
         if (!puzzleCompleted && totalPlacements > 0 && completedCount >= totalPlacements)
         {
             puzzleCompleted = true;
+            Completed?.Invoke();
             PlayGateOpenSound();
         }
     }

@@ -4,6 +4,9 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class ArchaeologicalPlacementPuzzleManager : MonoBehaviour
 {
+    public event Action<int, int> ProgressChanged;
+    public event Action Completed;
+
     [Serializable]
     private class ArtifactPlacement
     {
@@ -38,8 +41,11 @@ public class ArchaeologicalPlacementPuzzleManager : MonoBehaviour
 
     private MousePickupObject[] lastSnappedObjects = Array.Empty<MousePickupObject>();
     private int lastCompletedCount = -1;
+    private bool puzzleCompleted;
 
-    private int TotalPlacements => placements != null ? placements.Length : 0;
+    public int TotalPlacements => placements != null ? placements.Length : 0;
+    public int CompletedCount => CountCorrectPlacements();
+    public bool IsCompleted => puzzleCompleted || (TotalPlacements > 0 && CompletedCount >= TotalPlacements);
 
     private void Start()
     {
@@ -147,7 +153,14 @@ public class ArchaeologicalPlacementPuzzleManager : MonoBehaviour
         if (forceUpdate || completedCount != lastCompletedCount)
         {
             questListUI?.SetArchaeologyPlacementProgress(completedCount, totalPlacements);
+            ProgressChanged?.Invoke(completedCount, totalPlacements);
             lastCompletedCount = completedCount;
+        }
+
+        if (!puzzleCompleted && totalPlacements > 0 && completedCount >= totalPlacements)
+        {
+            puzzleCompleted = true;
+            Completed?.Invoke();
         }
     }
 
