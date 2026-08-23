@@ -7,6 +7,7 @@ public class MousePickupInteractor : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Transform holdPoint;
     [SerializeField] private StatueInfoPanel infoPanel;
+    [SerializeField] private DigToolAnimator digToolAnimator;
 
     [Header("Interaction")]
     [SerializeField] private float interactDistance = 3f;
@@ -40,6 +41,16 @@ public class MousePickupInteractor : MonoBehaviour
         if (playerCamera == null)
         {
             playerCamera = GetComponentInChildren<Camera>();
+        }
+
+        if (digToolAnimator == null)
+        {
+            digToolAnimator = GetComponent<DigToolAnimator>();
+        }
+
+        if (digToolAnimator == null)
+        {
+            digToolAnimator = gameObject.AddComponent<DigToolAnimator>();
         }
     }
 
@@ -82,6 +93,28 @@ public class MousePickupInteractor : MonoBehaviour
     private bool TryDig()
     {
         ArchaeologyDigSite digSite = currentDigTarget != null ? currentDigTarget : FindDigTarget();
+        if (digSite == null || (digToolAnimator != null && digToolAnimator.IsSwinging))
+        {
+            return false;
+        }
+
+        if (digToolAnimator == null)
+        {
+            return CompleteDig(digSite);
+        }
+
+        ArchaeologyDigSite capturedDigSite = digSite;
+        if (!digToolAnimator.PlaySwing(() => CompleteDig(capturedDigSite)))
+        {
+            return false;
+        }
+
+        currentPickupTarget = null;
+        return true;
+    }
+
+    private bool CompleteDig(ArchaeologyDigSite digSite)
+    {
         if (digSite == null || !digSite.DigOnce())
         {
             return false;

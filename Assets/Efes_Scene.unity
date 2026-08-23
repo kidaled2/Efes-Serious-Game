@@ -1983,9 +1983,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 172510146}
     - target: {fileID: 1045212389794427121, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
+      propertyPath: digToolAnimator
+      value: 
+      objectReference: {fileID: 279856775}
+    - target: {fileID: 1045212389794427121, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
       propertyPath: rotateHeldObjectKey
       value: 114
       objectReference: {fileID: 0}
+    - target: {fileID: 3798776339834028297, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 961960266}
     - target: {fileID: 5242819375546210786, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2046,6 +2054,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5242819375546210786, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 279856775}
     - targetCorrespondingSourceObject: {fileID: 6320724037507064259, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1095519415}
@@ -2055,7 +2066,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1045212389794427121, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
   m_PrefabInstance: {fileID: 279856770}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 279856774}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2801eddd7f78bd64bbe4f7655c6ad3b6, type: 3}
@@ -2071,12 +2082,36 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1416266565452169506, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
   m_PrefabInstance: {fileID: 279856770}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 279856774}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 999c2c2c3bfbe9d43899394a2d681281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &279856774 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5242819375546210786, guid: f7e3967fe53a1ae45ab33bb9ba284101, type: 3}
+  m_PrefabInstance: {fileID: 279856770}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &279856775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279856774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe2e6b0d8e4e804d85eeefcc076c1eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swingDuration: 0.55
+  impactNormalizedTime: 0.62
+  toolRoot: {fileID: 0}
+  restingPosition: {x: 0.42, y: -0.48, z: 0.72}
+  restingEuler: {x: 18, y: -18, z: -8}
+  raisedEuler: {x: -58, y: -8, z: 18}
+  impactEuler: {x: 52, y: -24, z: -18}
 --- !u!1 &287591171
 GameObject:
   m_ObjectHideFlags: 0
@@ -3453,6 +3488,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
+      propertyPath: digImpactVfx
+      value: 
+      objectReference: {fileID: 8926484042661614526, guid: eb19da9ffd7beb948a1b82e0c7066704, type: 3}
+    - target: {fileID: 100002, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
       propertyPath: revealObject
       value: 
       objectReference: {fileID: 799155968}
@@ -4542,6 +4581,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
+      propertyPath: digImpactVfx
+      value: 
+      objectReference: {fileID: 8926484042661614526, guid: eb19da9ffd7beb948a1b82e0c7066704, type: 3}
     - target: {fileID: 100002, guid: 2684c17a0ac14ca2876a0023226b580d, type: 3}
       propertyPath: revealObject
       value: 
@@ -6825,6 +6868,18 @@ MonoBehaviour:
   anchorColor: {r: 0.2, g: 0.75, b: 1, a: 1}
   snapRadiusColor: {r: 0.2, g: 0.95, b: 1, a: 0.75}
   pulseBoundsColor: {r: 0.1, g: 0.35, b: 1, a: 0.9}
+--- !u!134 &961960266
+PhysicMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  dynamicFriction: 0.6
+  staticFriction: 0.6
+  bounciness: 0
+  frictionCombine: 0
+  bounceCombine: 0
 --- !u!1 &962866913
 GameObject:
   m_ObjectHideFlags: 0
@@ -17304,12 +17359,10 @@ MonoBehaviour:
   - {fileID: 1412389128}
   requiredDigCount: 3
   promptText: E to dig
-  digParticles: {fileID: 0}
-  createFallbackDigParticles: 1
-  digParticleCount: 12
-  digParticleLifetime: 0.35
-  digParticleSize: 0.09
-  digParticleSpeed: 0.75
+  digImpactVfx: {fileID: 8926484042661614526, guid: eb19da9ffd7beb948a1b82e0c7066704, type: 3}
+  digImpactVfxLifetime: 1.25
+  digImpactVfxSpacing: 0.9
+  digImpactEdgePadding: 0.2
   revealObject: {fileID: 2105000002}
   revealParticles: {fileID: 0}
   deactivateRevealObjectOnStart: 1

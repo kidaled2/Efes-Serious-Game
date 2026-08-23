@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.VFX;
 
 [DisallowMultipleComponent]
 public class ArchaeologyDigSite : MonoBehaviour
@@ -8,13 +9,11 @@ public class ArchaeologyDigSite : MonoBehaviour
     [SerializeField] private int requiredDigCount = 3;
     [SerializeField] private string promptText = "E to dig";
 
-    [Header("Dig Particles")]
-    [SerializeField] private ParticleSystem digParticles;
-    [SerializeField] private bool createFallbackDigParticles = true;
-    [SerializeField] private int digParticleCount = 12;
-    [SerializeField] private float digParticleLifetime = 0.35f;
-    [SerializeField] private float digParticleSize = 0.09f;
-    [SerializeField] private float digParticleSpeed = 0.75f;
+    [Header("Dig VFX Graph")]
+    [SerializeField] private VisualEffectAsset digImpactVfx;
+    [SerializeField, Min(0.1f)] private float digImpactVfxLifetime = 1.25f;
+    [SerializeField, Min(0.25f)] private float digImpactVfxSpacing = 0.9f;
+    [SerializeField, Min(0f)] private float digImpactEdgePadding = 0.2f;
 
     [Header("Reveal")]
     [SerializeField] private GameObject revealObject;
@@ -51,10 +50,10 @@ public class ArchaeologyDigSite : MonoBehaviour
             return false;
         }
 
-        Vector3 digEffectPosition = GetCurrentDirtLayerPosition();
+        Bounds digEffectBounds = GetCurrentDirtLayerBounds();
         HideCurrentDirtLayer();
         digCount++;
-        PlayDigParticles(digEffectPosition);
+        PlayDigVfx(digEffectBounds);
 
         if (digCount >= DigCountLimit)
         {
@@ -62,6 +61,54 @@ public class ArchaeologyDigSite : MonoBehaviour
         }
 
         return true;
+    }
+
+    private void PlayDigVfx(Bounds dirtBounds)
+    {
+        if (digImpactVfx == null)
+        {
+            return;
+        }
+
+        GameObject effectRoot = new GameObject("DigImpactVFX_Runtime");
+        effectRoot.transform.position = dirtBounds.center + Vector3.up * 0.03f;
+
+        float spacing = Mathf.Max(0.25f, digImpactVfxSpacing);
+        float width = Mathf.Max(0f, dirtBounds.size.x - digImpactEdgePadding * 2f);
+        float depth = Mathf.Max(0f, dirtBounds.size.z - digImpactEdgePadding * 2f);
+        int columns = Mathf.Clamp(Mathf.CeilToInt(width / spacing), 1, 6);
+        int rows = Mathf.Clamp(Mathf.CeilToInt(depth / spacing), 1, 6);
+
+        for (int row = 0; row < rows; row++)
+        {
+            for (int column = 0; column < columns; column++)
+            {
+                GameObject emitter = new GameObject($"DustEmitter_{column}_{row}");
+                emitter.transform.SetParent(effectRoot.transform, false);
+                emitter.transform.localPosition = new Vector3(
+                    GetGridOffset(column, columns, width),
+                    0f,
+                    GetGridOffset(row, rows, depth));
+
+                VisualEffect visualEffect = emitter.AddComponent<VisualEffect>();
+                visualEffect.visualEffectAsset = digImpactVfx;
+                visualEffect.playRate = 1.35f;
+                visualEffect.Reinit();
+                visualEffect.Play();
+            }
+        }
+
+        Destroy(effectRoot, Mathf.Max(0.1f, digImpactVfxLifetime));
+    }
+
+    private static float GetGridOffset(int index, int count, float size)
+    {
+        if (count <= 1)
+        {
+            return 0f;
+        }
+
+        return Mathf.Lerp(-size * 0.5f, size * 0.5f, index / (count - 1f));
     }
 
     public bool CanDigFromCollider(Collider targetCollider)
@@ -117,39 +164,6 @@ public class ArchaeologyDigSite : MonoBehaviour
         }
 
         PlayRevealParticles();
-    }
-
-    private void PlayDigParticles(Vector3 position)
-    {
-        if (digParticles != null)
-        {
-            digParticles.transform.position = position;
-            digParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            digParticles.Play();
-            return;
-        }
-
-        if (!createFallbackDigParticles)
-        {
-            return;
-        }
-
-        GameObject effect = new GameObject("DigDustParticles_Runtime");
-        effect.transform.position = position;
-
-        ParticleSystem particleSystem = effect.AddComponent<ParticleSystem>();
-        particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        ConfigureFallbackParticles(
-            particleSystem,
-            0.25f,
-            digParticleLifetime,
-            digParticleSpeed,
-            digParticleSize,
-            digParticleCount,
-            0.2f);
-        particleSystem.Play();
-
-        Destroy(effect, digParticleLifetime + 0.5f);
     }
 
     private void PlayRevealParticles()
@@ -275,18 +289,18 @@ public class ArchaeologyDigSite : MonoBehaviour
         return fallbackParticleMaterial;
     }
 
-    private Vector3 GetCurrentDirtLayerPosition()
+    private Bounds GetCurrentDirtLayerBounds()
     {
         GameObject currentLayer = GetCurrentDirtLayer();
         if (currentLayer == null)
         {
-            return transform.position;
+            return new Bounds(transform.position, Vector3.one);
         }
 
         Renderer[] renderers = currentLayer.GetComponentsInChildren<Renderer>(true);
         if (renderers.Length == 0)
         {
-            return currentLayer.transform.position;
+            return new Bounds(currentLayer.transform.position, Vector3.one);
         }
 
         Bounds bounds = renderers[0].bounds;
@@ -296,7 +310,7 @@ public class ArchaeologyDigSite : MonoBehaviour
             bounds.Encapsulate(renderers[i].bounds);
         }
 
-        return bounds.center;
+        return bounds;
     }
 
     private Vector3 GetRevealPosition()
