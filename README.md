@@ -1,178 +1,178 @@
 <div align="center">
 
-# 🏛️ Efes'in Mirası
+# 🏛️ Efes'in Mirası — The Legacy of Ephesus
 
-**Efes antik kenti ve Celsus Kütüphanesi üzerine birinci şahıs bir ciddi oyun (serious game)**
+**A first-person serious game set in ancient Ephesus and the Library of Celsus**
 
-Kazı yap, eserleri doğru koruma alanlarına yerleştir, Celsus Kütüphanesi'nin erdem heykellerini kaidelerine taşı, öğrendiklerini ölç.
+Excavate artifacts, sort them into the right conservation storage, return the virtue statues of the Library of Celsus to their niches, then measure what you learned.
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3.62f3-black?logo=unity)
 ![URP](https://img.shields.io/badge/Render%20Pipeline-URP%2014-blue)
 ![C#](https://img.shields.io/badge/C%23-MonoBehaviour-239120?logo=csharp)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20(PC)-lightgrey)
-![Dil](https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-red)
+![Language](https://img.shields.io/badge/Game%20language-Turkish-red)
 
-![Celsus Kütüphanesi](Docs/Screenshots/06_celsus_library.jpg)
+![Library of Celsus](Docs/Screenshots/06_celsus_library.jpg)
 
 </div>
 
-> *English summary:* **Efes'in Mirası** ("The Legacy of Ephesus") is a first-person educational game built in Unity. Players excavate archaeological finds, sort them into the correct conservation storage, return the four virtue statues (Sophia, Arete, Ennoia, Episteme) to the façade of the Library of Celsus, and take a pre/post assessment that measures what they learned. The game is in Turkish.
+> **Note:** The in-game text is in Turkish. UI labels quoted below are given in Turkish with English translations.
 
 ---
 
-## 📖 İçindekiler
+## 📖 Table of Contents
 
-- [Oyun Hakkında](#-oyun-hakkında)
-- [Ekran Görüntüleri](#-ekran-görüntüleri)
-- [Oynanış Akışı](#-oynanış-akışı)
-- [Kontroller](#-kontroller)
-- [Öğrenme Hedefleri](#-öğrenme-hedefleri)
-- [Kurulum ve Çalıştırma](#-kurulum-ve-çalıştırma)
-- [Proje Yapısı](#-proje-yapısı)
-- [Teknik Mimari](#-teknik-mimari)
-- [Bilinen Kısıtlamalar ve Yol Haritası](#-bilinen-kısıtlamalar-ve-yol-haritası)
-- [Kullanılan Varlıklar](#-kullanılan-varlıklar)
-
----
-
-## 🎮 Oyun Hakkında
-
-**Efes'in Mirası**, kültürel miras farkındalığını oyun yoluyla kazandırmayı amaçlayan bir eğitsel oyun prototipidir. Oyuncu, Efes'teki Celsus Kütüphanesi'nin önünde bir arkeolog olarak dolaşır:
-
-- 🪏 **Kazı yapar:** Kazı alanlarındaki toprak katmanlarını kaldırarak gizli eserleri açığa çıkarır.
-- 🏺 **Sınıflandırır:** Seramik vazo, cam şişe ve taş yazıt parçasını, malzemesine uygun koruma alanına yerleştirir.
-- 🗿 **Restore eder:** Kütüphane cephesindeki dört erdem heykelini (Sophia, Arete, Ennoia, Episteme) doğru nişlere taşır.
-- 📝 **Değerlendirilir:** Oyun öncesi ve sonrası aynı testi çözer; gelişimi sonuç ekranında görür.
-
-Her eser ve heykel alındığında, tarihî bağlamını ve neden o şekilde korunması gerektiğini anlatan bir bilgi paneli açılır. Yanlış yerleştirmelerde oyuncuya açıklayıcı geri bildirim verilir.
+- [About the Game](#-about-the-game)
+- [Screenshots](#-screenshots)
+- [Gameplay Flow](#-gameplay-flow)
+- [Controls](#-controls)
+- [Learning Objectives](#-learning-objectives)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Technical Architecture](#-technical-architecture)
+- [Known Limitations and Roadmap](#-known-limitations-and-roadmap)
+- [Third-Party Assets](#-third-party-assets)
 
 ---
 
-## 📸 Ekran Görüntüleri
+## 🎮 About the Game
 
-| Ana Menü | Ön Test |
+**Efes'in Mirası** is an educational game prototype that teaches cultural heritage awareness through play. The player walks around in front of the Library of Celsus in Ephesus as an archaeologist and:
+
+- 🪏 **Excavates:** removes soil layers at dig sites to uncover hidden artifacts.
+- 🏺 **Classifies:** places a ceramic vase, a glass bottle and an inscribed stone fragment into the conservation storage that suits each material.
+- 🗿 **Restores:** carries the four virtue statues (Sophia, Arete, Ennoia, Episteme) to the correct niches on the library façade.
+- 📝 **Is assessed:** takes the same quiz before and after playing and sees their improvement on the results screen.
+
+Each artifact and statue opens an info panel when picked up, explaining its historical context and why it must be conserved in a certain way. Wrong placements get explanatory feedback.
+
+---
+
+## 📸 Screenshots
+
+| Main Menu | Pre-Test |
 | :---: | :---: |
-| ![Ana Menü](Docs/Screenshots/01_main_menu.jpg) | ![Ön Test](Docs/Screenshots/02_pre_test.jpg) |
-| **Kazı Alanları — açığa çıkan eserler** | **Eser bilgi paneli ve koruma alanları** |
-| ![Kazı Alanları](Docs/Screenshots/03_dig_sites.jpg) | ![Eser Bilgisi](Docs/Screenshots/04_artifact_info.jpg) |
-| **Heykel yerleştirme görevi** | **Final butonu — Celsus Kütüphanesi içi** |
-| ![Heykel Görevi](Docs/Screenshots/05_statue_quest.jpg) | ![Final Butonu](Docs/Screenshots/07_end_button.jpg) |
-| **Değerlendirme sonucu** | **Duraklatma menüsü** |
-| ![Sonuç](Docs/Screenshots/08_results.jpg) | ![Duraklatma](Docs/Screenshots/09_pause_menu.jpg) |
+| ![Main Menu](Docs/Screenshots/01_main_menu.jpg) | ![Pre-Test](Docs/Screenshots/02_pre_test.jpg) |
+| **Dig sites with uncovered artifacts** | **Artifact info panel and storage areas** |
+| ![Dig Sites](Docs/Screenshots/03_dig_sites.jpg) | ![Artifact Info](Docs/Screenshots/04_artifact_info.jpg) |
+| **Statue placement quest** | **Final button inside the Library of Celsus** |
+| ![Statue Quest](Docs/Screenshots/05_statue_quest.jpg) | ![Final Button](Docs/Screenshots/07_end_button.jpg) |
+| **Assessment results** | **Pause menu** |
+| ![Results](Docs/Screenshots/08_results.jpg) | ![Pause Menu](Docs/Screenshots/09_pause_menu.jpg) |
 
 ---
 
-## 🗺️ Oynanış Akışı
+## 🗺️ Gameplay Flow
 
 ```mermaid
 flowchart LR
-    A[Ana Menü] --> B[Ön Test<br/>4 soru]
-    B --> C[Görev 1<br/>Kazı ve eser sınıflandırma]
-    C --> D[Görev 2<br/>Heykelleri kaidelere yerleştir]
-    D -->|Celsus kapıları açılır| E[Görev 3<br/>Kütüphanedeki butona bas]
-    E --> F[Son Test]
-    F --> G[Sonuç ekranı<br/>İlk skor / Son skor / Gelişim]
+    A[Main Menu] --> B[Pre-Test<br/>4 questions]
+    B --> C[Quest 1<br/>Excavate and classify artifacts]
+    C --> D[Quest 2<br/>Place statues on pedestals]
+    D -->|Celsus gates open| E[Quest 3<br/>Press the button in the library]
+    E --> F[Post-Test]
+    F --> G[Results<br/>First score / Final score / Improvement]
     G --> A
 ```
 
-1. **Ana Menü** (`MainMenu.unity`): `Başlat` ile oyun sahnesi yüklenir.
-2. **Ön Test**: Dört soruluk çoktan seçmeli test. Test sırasında oyuncu kontrolü kilitlidir.
-3. **Görev 1, Arkeolojik Buluntular**: Üç kazı alanında `E` ile kazı yapılır. Çıkan **seramik vazo**, **cam şişe** ve **taş yazıt parçası** uygun koruma alanlarına taşınır.
-4. **Görev 2, Heykeller**: İlk görev bitince heykeller ve kaideleri aktifleşir. **Sophia, Arete, Ennoia, Episteme** doğru nişlere yerleştirilince Celsus kapıları ses efektiyle açılır.
-5. **Görev 3, Final**: Kütüphane içindeki **"OYUNU BİTİR!"** butonuna basılır.
-6. **Son Test ve Sonuç**: Aynı test tekrar çözülür; ilk skor, son skor ve gelişim farkı gösterilir.
+1. **Main Menu** (`MainMenu.unity`): *Başlat* (Start) loads the gameplay scene.
+2. **Pre-Test:** a four-question multiple-choice quiz. Player controls are locked while it is open.
+3. **Quest 1, Archaeological Finds:** dig at three sites with `E`. Carry the uncovered **ceramic vase**, **glass bottle** and **stone inscription fragment** to their matching storage areas.
+4. **Quest 2, Statues:** once Quest 1 is done, the statues and their pedestals become active. Placing **Sophia, Arete, Ennoia and Episteme** in the correct niches opens the Celsus gates with a sound effect.
+5. **Quest 3, Finale:** press the **"OYUNU BİTİR!"** (End the Game!) button inside the library.
+6. **Post-Test and Results:** the same quiz is shown again, followed by the first score, final score and improvement.
 
-Aktif görev sol üstteki kompakt panelde ilerleme sayacıyla gösterilir; tamamlanan görevler `Tab` basılı tutulunca listelenir.
+The active quest is shown in a compact top-left panel with a progress counter. Completed quests are listed while `Tab` is held down.
 
 ---
 
-## ⌨️ Kontroller
+## ⌨️ Controls
 
-| Tuş | İşlev |
+| Key | Action |
 | --- | --- |
-| `W` `A` `S` `D` | Hareket |
-| Mouse | Etrafa bakma |
-| `Left Shift` | Koşma |
-| `Space` | Zıplama |
-| `E` | Kazı yapma, nesne alma/bırakma/yerleştirme, final butonu |
-| Sol tık | Eldeki nesneyi bırakma / yerleştirmeyi deneme |
-| `R` | Eldeki nesneyi döndürme |
-| `Tab` (basılı) | Tamamlanan görevleri gösterme |
-| `Esc` | Duraklatma menüsü (Devam Et / Ana Menüye Dön) |
+| `W` `A` `S` `D` | Move |
+| Mouse | Look around |
+| `Left Shift` | Sprint |
+| `Space` | Jump |
+| `E` | Dig, pick up / drop / place objects, press the final button |
+| Left click | Drop the held object / try to place it |
+| `R` | Rotate the held object |
+| `Tab` (hold) | Show completed quests |
+| `Esc` | Pause menu (Resume / Return to Main Menu) |
 
 ---
 
-## 🎯 Öğrenme Hedefleri
+## 🎯 Learning Objectives
 
-- Celsus Kütüphanesi cephesindeki **Sophia** (bilgelik), **Arete** (erdem), **Ennoia** (düşünce/kavrayış) ve **Episteme** (bilgi) figürlerinin temsil ettiği kavramları tanımak.
-- **Seramik, cam ve taş** buluntuların farklı koruma ihtiyaçlarını ayırt etmek.
-- Kazı → çıkarma → tanıma → sınıflandırma sürecini deneyimleyerek pekiştirmek.
-- **Ön test / son test** karşılaştırmasıyla öğrenme kazanımını ölçmek.
+- Recognize the concepts represented by the **Sophia** (wisdom), **Arete** (virtue), **Ennoia** (thought / understanding) and **Episteme** (knowledge) figures on the façade of the Library of Celsus.
+- Distinguish the different conservation needs of **ceramic, glass and stone** finds.
+- Reinforce the excavate → extract → identify → classify process through hands-on play.
+- Measure learning gains by comparing **pre-test and post-test** scores.
 
 ---
 
-## 🚀 Kurulum ve Çalıştırma
+## 🚀 Getting Started
 
-### Gereksinimler
+### Requirements
 
-- **Unity 2022.3.62f3** (LTS), Unity Hub üzerinden kurulması önerilir
+- **Unity 2022.3.62f3** (LTS), preferably installed through Unity Hub
 - Windows 10/11
-- Git ve [Git LFS](https://git-lfs.com/) (büyük model/doku dosyaları için önerilir)
+- Git and [Git LFS](https://git-lfs.com/) (models, textures and images are stored with LFS)
 
-### Adımlar
+### Steps
 
 ```powershell
 git clone https://github.com/kidaled2/Efes-Serious-Game.git
 ```
 
-1. Unity Hub → **Add project from disk** → klonlanan klasörü seçin.
-2. Proje Unity 2022.3.62f3 ile açılır; ilk açılışta paket ve asset import işlemi birkaç dakika sürebilir.
-3. `Assets/MainMenu.unity` sahnesini açın ve **Play**'e basın.
+1. Unity Hub → **Add project from disk** → select the cloned folder.
+2. Open the project with Unity 2022.3.62f3. The first import may take a few minutes.
+3. Open `Assets/MainMenu.unity` and press **Play**.
 
-> 💡 Oynanış sahnesini doğrudan test etmek için `Assets/Efes_Scene.unity` sahnesini açabilirsiniz; ön test otomatik başlar.
+> 💡 To test gameplay directly, open `Assets/Efes_Scene.unity`; the pre-test starts automatically.
 
-### Build Alma
+### Building
 
-`File → Build Settings` içinde sahne sırası hazırdır:
+The scene order is already set in `File → Build Settings`:
 
-| Index | Sahne |
+| Index | Scene |
 | :---: | --- |
 | 0 | `Assets/MainMenu.unity` |
 | 1 | `Assets/Efes_Scene.unity` |
 
-Hedef platformu **PC, Mac & Linux Standalone** seçip **Build** deyin.
+Select **PC, Mac & Linux Standalone** as the target platform and click **Build**.
 
 ---
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```
 Efes-Serious-Game/
 ├── Assets/
-│   ├── MainMenu.unity              # Ana menü sahnesi
-│   ├── Efes_Scene.unity            # Ana oynanış sahnesi
+│   ├── MainMenu.unity              # Main menu scene
+│   ├── Efes_Scene.unity            # Main gameplay scene
 │   ├── Scripts/
-│   │   ├── Player/                 # Birinci şahıs kontrolcü
-│   │   ├── Interaction/            # Kazı, alma/taşıma, snap zone, ipuçları
-│   │   ├── Gameplay/               # Görev sırası ve bulmaca yöneticileri
-│   │   └── UI/                     # Menüler, görev paneli, test, bilgi paneli
-│   ├── Data/StatueInfo/            # Eser/heykel açıklamaları (ScriptableObject)
-│   ├── Prefabs/                    # Player, ArchaeologyDigSite vb.
-│   ├── Efes/, Gate_Assets/, DigSite Game Model/   # 3B modeller
+│   │   ├── Player/                 # First-person controller
+│   │   ├── Interaction/            # Digging, pickup/carry, snap zones, hints
+│   │   ├── Gameplay/               # Quest sequence and puzzle managers
+│   │   └── UI/                     # Menus, quest panel, quiz, info panel
+│   ├── Data/StatueInfo/            # Artifact/statue descriptions (ScriptableObjects)
+│   ├── Prefabs/                    # Player, ArchaeologyDigSite, etc.
+│   ├── Efes/, Gate_Assets/, DigSite Game Model/   # 3D models
 │   ├── Materials/, VFX/, Sound Effects/, Images/
 │   └── Terrain/, ProceduralTerrainPainter/
 ├── Docs/
-│   ├── GAME_DESIGN_DOCUMENT.md     # Güncel oyun tasarım dokümanı
-│   └── Screenshots/                # README görselleri
+│   ├── GAME_DESIGN_DOCUMENT.md     # Current game design document (Turkish)
+│   └── Screenshots/                # README images
 ├── Packages/
 └── ProjectSettings/
 ```
 
 ---
 
-## 🧩 Teknik Mimari
+## 🧩 Technical Architecture
 
-Oyun, manager + event tabanlı bir yapı üzerine kuruludur. Görev aşamaları birbirini olaylar (event) üzerinden tetikler:
+The game uses a manager + event based structure. Quest stages trigger each other through events:
 
 ```mermaid
 flowchart TD
@@ -181,8 +181,8 @@ flowchart TD
     SPM[StatuePlacementPuzzleManager] -- ProgressChanged / Completed --> QSM
     WEB[WorldEndGameButton] -- Pressed --> QSM
     QSM --> QUI[QuestListUI]
-    QSM -- aktive eder --> SPM
-    QSM -- aktive eder --> WEB
+    QSM -- activates --> SPM
+    QSM -- activates --> WEB
     WEB --> AQM[AssessmentQuizManager]
     AQM --> AQP[AssessmentQuizPanel]
     MSZ[MouseSnapZone] -- OnSnapped --> APM
@@ -192,76 +192,77 @@ flowchart TD
     MPI --> MSZ
 ```
 
-### Başlıca Script'ler
+### Key Scripts
 
-| Script | Sorumluluk |
+| Script | Responsibility |
 | --- | --- |
-| `KeyboardMouseFirstPersonController` | `CharacterController` tabanlı yürüme, koşma, zıplama, mouse bakış ve cursor kilidi |
-| `MousePickupInteractor` | Kameradan raycast ile kazı, alma, bırakma, döndürme ve snap girişleri |
-| `MousePickupObject` | Alınabilir nesnenin taşıma/snap/bırakma durumu ve fizik ayarları |
-| `MouseSnapZone` | Tag/referans bazlı kabul kuralları, yerleştirme yarıçapı, `UnityEvent<GameObject>` |
-| `ArchaeologyDigSite` | Katman katman kazı, eser reveal ve partikül efektleri |
-| `DigToolAnimator` | Kazı sırasında birinci şahıs kazma sallama animasyonu |
-| `ArchaeologicalPlacementPuzzleManager` | Eser doğru/yanlış yerleşimi, ilerleme ve geri bildirim |
-| `StatuePlacementPuzzleManager` | Heykel yerleşimi, kapı açma ve ses |
-| `QuestSequenceManager` | Görev sırası ve aşama aktivasyonu |
-| `WorldEndGameButton` | Final butonu etkileşimi ve son testi tetikleme |
-| `AssessmentQuizManager` / `AssessmentQuizPanel` | Ön/son test, skor hesaplama, sonuç ekranı |
-| `QuestListUI` | Kompakt aktif görev paneli |
-| `StatueInfoPanel` | Eser bilgisi ve yerleştirme geri bildirim paneli |
-| `StatuePuzzleHint` / `SnapZonePuzzleHint` | World-space ipucu metinleri ve glow/pulse efektleri |
-| `PauseMenuManager` | `Esc` ile duraklatma menüsü |
-| `MainMenuController` | Ana menü Başlat/Çıkış |
-| `SceneLightingRefreshOnLoad` | Sahne geçişinden sonra ortam ışığını yenileme |
+| `KeyboardMouseFirstPersonController` | `CharacterController`-based walking, sprinting, jumping, mouse look and cursor lock |
+| `MousePickupInteractor` | Camera raycasts for digging, picking up, dropping, rotating and snapping |
+| `MousePickupObject` | Carry / snap / drop state and physics settings of a pickable object |
+| `MouseSnapZone` | Tag- or reference-based accept rules, snap radius, `UnityEvent<GameObject>` |
+| `ArchaeologyDigSite` | Layer-by-layer digging, artifact reveal and particle effects |
+| `DigToolAnimator` | First-person pickaxe swing animation while digging |
+| `ArchaeologicalPlacementPuzzleManager` | Correct/wrong artifact placement, progress and feedback |
+| `StatuePlacementPuzzleManager` | Statue placement, gate opening and sound |
+| `QuestSequenceManager` | Quest order and stage activation |
+| `WorldEndGameButton` | Final button interaction and post-test trigger |
+| `AssessmentQuizManager` / `AssessmentQuizPanel` | Pre/post tests, scoring and results screen |
+| `QuestListUI` | Compact active-quest panel |
+| `StatueInfoPanel` | Artifact info and placement feedback panel |
+| `StatuePuzzleHint` / `SnapZonePuzzleHint` | World-space hint labels and glow/pulse effects |
+| `PauseMenuManager` | Pause menu on `Esc` |
+| `MainMenuController` | Main menu Start/Quit |
+| `SceneLightingRefreshOnLoad` | Refreshes environment lighting after a scene change |
 
-### Veri
+### Data
 
-Eser ve heykel açıklamaları `StatueInfoData` ScriptableObject'lerinde tutulur (`Assets/Data/StatueInfo/`). Yeni bir eser eklemek için yeni bir `StatueInfoData` asset'i oluşturup `MousePickupObject` bileşenine bağlamak yeterlidir.
+Artifact and statue descriptions live in `StatueInfoData` ScriptableObjects (`Assets/Data/StatueInfo/`). To add a new artifact, create a new `StatueInfoData` asset and assign it to the object's `MousePickupObject` component.
 
-### Kullanılan Paketler
+### Packages
 
 - Universal Render Pipeline 14
 - TextMeshPro, Unity UI (uGUI)
 - Visual Effect Graph, Timeline
-- [MCP for Unity](https://github.com/CoplayDev/unity-mcp) ve Coplay (geliştirme sırasında AI destekli editör otomasyonu için)
+- [MCP for Unity](https://github.com/CoplayDev/unity-mcp) and Coplay (AI-assisted editor automation during development)
 
-Ayrıntılı tasarım ve uygulama notları için: **[Docs/GAME_DESIGN_DOCUMENT.md](Docs/GAME_DESIGN_DOCUMENT.md)**
-
----
-
-## 🛣️ Bilinen Kısıtlamalar ve Yol Haritası
-
-**Mevcut kısıtlamalar**
-
-- Kayıt (save/load) sistemi yok; skorlar yalnızca oturum boyunca tutulur.
-- Test soruları ve görev metinleri kod içinde sabit.
-- Input, klasik `UnityEngine.Input` API'si ile okunur; tuş atama ekranı yok.
-
-**Planlananlar**
-
-- [ ] Daha fazla buluntu türü ve koruma kategorisi
-- [ ] Test soru havuzunun veri dosyasına taşınması ve genişletilmesi
-- [ ] Ek keşif noktaları ve bağlamsal bilgi panelleri
-- [ ] Farklı çözünürlükler için UI iyileştirmeleri
-- [ ] Skorların kalıcı olarak kaydedilmesi / dışa aktarılması
+For detailed design and implementation notes, see **[Docs/GAME_DESIGN_DOCUMENT.md](Docs/GAME_DESIGN_DOCUMENT.md)** (in Turkish).
 
 ---
 
-## 🎨 Kullanılan Varlıklar
+## 🛣️ Known Limitations and Roadmap
 
-Projede şu üçüncü taraf paketler kullanılmıştır:
+**Current limitations**
 
-- Fantasy Skybox FREE (gökyüzü)
-- GPVFX Potions Pack (partikül efektleri)
-- Procedural Terrain Painter (arazi boyama)
-- BrokenVector ve GVOZDY (çevre modelleri)
+- No save/load system; scores are kept only for the current session.
+- Quiz questions and quest texts are hard-coded.
+- Input is read through the legacy `UnityEngine.Input` API; there is no key rebinding screen.
+- The game is available in Turkish only.
 
-Tüm üçüncü taraf varlıklar kendi lisans koşullarına tabidir.
+**Planned**
+
+- [ ] More artifact types and conservation categories
+- [ ] Move the quiz question pool into a data file and expand it
+- [ ] Additional exploration points and contextual info panels
+- [ ] UI improvements for different resolutions
+- [ ] Persistent saving / exporting of scores
+
+---
+
+## 🎨 Third-Party Assets
+
+The project uses the following third-party packages:
+
+- Fantasy Skybox FREE (skybox)
+- GPVFX Potions Pack (particle effects)
+- Procedural Terrain Painter (terrain painting)
+- BrokenVector and GVOZDY (environment models)
+
+All third-party assets are subject to their own license terms.
 
 ---
 
 <div align="center">
 
-*Efes'in Mirası, kültürel mirasın oyunla öğretilmesi amacıyla geliştirilmiş bir ciddi oyun prototipidir.*
+*Efes'in Mirası is a serious game prototype developed to teach cultural heritage through play.*
 
 </div>
